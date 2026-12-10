@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine whether, for every $n$-qubit pure state $|\\psi\\rangle$, every real $K>1$, and every pair of nonempty subsystems $s'\\subseteq s\\subseteq S$, one has\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+      "id": "source-conjecture",
+      "lean_fragment": "/-- Subsystem monotonicity, Conjecture 6.1 of arXiv:2406.18517v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : (Fin N → Fin 2) → ℂ), ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ s' s : Finset (Fin N), s' ⊆ s → ∀ K : ℝ, 1 < K →\n      LiuGce.gce K ψ s' ≤ LiuGce.gce K ψ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Xiaoyu Liu, Johannes Knörzer, Zherui Jerry Wang and Jordi Tura. Generalized Concentratable Entanglement via Parallelized Permutation Tests. arXiv:2406.18517v1 (26 June 2024). p. 4, Properties of GCE, Conjecture 6, item (1). Definition 1 and Eq. (1) are on p. 1. Appendix B.2(b), p. 22, Eq. (B19) gives the one-qubit extension form.",
+      "id": "paper-conjecture-location",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : (Fin N → Fin 2) → ℂ), ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ s' s : Finset (Fin N), s' ⊆ s → ∀ K : ℝ, 1 < K →\n      LiuGce.gce K ψ s' ≤ LiuGce.gce K ψ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S=\\{1,\\ldots,n\\}$ label the qubits of an arbitrary normalized pure state $|\\psi\\rangle\\in(\\mathbb{C}^2)^{\\otimes n}$, and let $K>1$ be real. For $\\alpha\\subseteq S$, let $\\rho_\\alpha$ be the reduction of $|\\psi\\rangle\\!\\langle\\psi|$ obtained by tracing out $S\\setminus\\alpha$. The power $\\rho_\\alpha^K$ is defined spectrally. Use $\\operatorname{Tr}(\\rho_\\varnothing^K)=1$. For a nonempty subsystem $s\\subseteq S$, define\n\n$$\\mathcal{C}^{(K)}_{\\psi}(s)=\\frac{1}{K-1}\\left(1-\\frac{1}{2^{|s|}}\\sum_{\\alpha\\subseteq s}\\operatorname{Tr}(\\rho_\\alpha^K)\\right).$$\n\nThe same formula extends the definition to $s=\\varnothing$ with $\\mathcal{C}^{(K)}_\\psi(\\varnothing)=0$. This allows the empty subsystem in the Lean formulation because $\\mathcal{C}^{(K)}_\\psi(s)\\ge 0$ for every subsystem.",
+      "id": "gce-definition-and-extension",
+      "lean_fragment": "/-- The trace of the real matrix power, with the empty subsystem contributing one. -/\nnoncomputable def LiuGce.powerTrace {N : ℕ} (K : ℝ)\n    (ψ : (Fin N → Fin 2) → ℂ) (α : Finset (Fin N)) : ℝ :=\n  if α = ∅ then 1 else (Matrix.trace (LiuGce.reducedState α ψ ^ K)).re\n\n/-- Generalized concentratable entanglement as in Definition 1, Eq. (1). -/\nnoncomputable def LiuGce.gce {N : ℕ} (K : ℝ)\n    (ψ : (Fin N → Fin 2) → ℂ) (s : Finset (Fin N)) : ℝ :=\n  1 / (K - 1) * (1 - 1 / 2 ^ s.card * ∑ α ∈ s.powerset, LiuGce.powerTrace K ψ α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Find the ready target ID and source location in `lean/targets.json`. Read the exact proposition in `lean/targets/<id>/Target.lean`.\n2. To prepare a local editor workspace, run `bash docs/layer-mathesis/mathesis harness paper-prepare . <id>` from the repository root, using the registered ID.\n3. Import `Target` in `lean/proofs/<id>/Solution.lean`. To prove the proposition, declare `wishpool_solution : wishpool_target_prop`. To disprove it, declare `wishpool_disproof : ¬ wishpool_target_prop`. If you have a counterexample, use it to derive the negation in Lean. Place any helper modules under `lean/proofs/<id>/Modules/`.",
+      "id": "proof-obligation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : (Fin N → Fin 2) → ℂ), ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ s' s : Finset (Fin N), s' ⊆ s → ∀ K : ℝ, 1 < K →\n      LiuGce.gce K ψ s' ≤ LiuGce.gce K ψ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether, for every $n$-qubit pure state $|\\psi\\rangle$, every real $K>1$, and every pair of nonempty subsystems $s'\\subseteq s\\subseteq S$, one has\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+      "id": "fixed-upstream-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : (Fin N → Fin 2) → ℂ), ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ s' s : Finset (Fin N), s' ⊆ s → ∀ K : ℝ, 1 < K →\n      LiuGce.gce K ψ s' ≤ LiuGce.gce K ψ s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean target makes the reduced state, spectral power trace, powerset average and real K > 1 explicit, while extending the equation to the empty subsystem. KaTeX 0.19.1 parses five statement formulas and fourteen assumption formulas in each locale with no warnings and balanced inline and display delimiters.",
+      "credit": "The open question is credited to Xiaoyu Liu, Johannes Knörzer, Zherui Jerry Wang and Jordi Tura at arXiv:2406.18517v1. The disproof is attributed separately to the fixed TrureTuring declaration at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Liu, Knörzer, Wang and Tura pose Conjecture 6.1 on whether generalized concentratable entanglement is monotone when a measured subsystem is enlarged. The frozen record fixes the arXiv version, page, clause and definition used for this review.",
+      "statement": "Determine whether, for every $n$-qubit pure state $|\\psi\\rangle$, every real $K>1$, and every pair of nonempty subsystems $s'\\subseteq s\\subseteq S$, one has\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+      "title": "Subsystem monotonicity of generalized concentratable entanglement (Liu et al., Conjecture 6.1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确写出约化态、谱定义的矩阵幂迹、幂集平均和实数 K>1，并把同一公式延拓到空子系统。KaTeX 0.19.1 在中英文中各解析五个题面公式和十四个假设公式，警告为空且行内与独立公式定界符配对。",
+      "credit": "开放问题归属于 arXiv:2406.18517v1 的 Xiaoyu Liu、Johannes Knörzer、Zherui Jerry Wang 与 Jordi Tura。否证归属于固定 TrureTuring 提交 b253d330cf4d798996da941c53ba792e34f46e40 的指定声明。",
+      "motivation": "Liu、Knörzer、Wang 与 Tura 在猜想 6.1 中询问扩大被测子系统时广义可集中纠缠是否保持单调。冻结记录固定了本次审核使用的 arXiv 版本、页码、条款和定义。",
+      "statement": "判断下列不等式是否对任意 $n$ 量子比特纯态 $|\\psi\\rangle$、任意实数 $K>1$ 以及任意一对非空子系统 $s'\\subseteq s\\subseteq S$ 成立。\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+      "title": "广义可集中纠缠的子系统单调性（Liu 等，猜想 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001219-99EC-LiuGCESubsystemMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Equality s'=s is included by subset quantification. Empty alpha is included in every powerset sum with trace one. Empty measured subsystems are handled by the stated zero extension, and the normalization premise covers the N=0 singleton basis.",
+    "correspondence": {
+      "conclusion": "The target concludes the same nondecreasing-subsystem inequality with the same less-than-or-equal direction. The fixed upstream claim has the identical universal conclusion after replacing its unnamespaced gce with the target's entrywise-equivalent LiuGce definitions.",
+      "correspondence": "LiuGce.reducedState sums amplitudes over complement configurations, matching the fixed partial-trace construction. LiuGce.powerTrace uses the empty-trace convention and the real part of the spectral matrix-power trace, and LiuGce.gce uses the same powerset average and normalization as the fixed declaration.",
+      "definitions": "The paper's p. 1 Definition 1 and Eq. (1) average Tr(rho_alpha^K) over every alpha in the powerset, set the empty alpha trace to one and divide by K-1. The frozen assumptions and Lean powerTrace and gce reproduce those choices.",
+      "hypotheses": "The source ranges over normalized pure n-qubit states and every real K > 1. The Lean target uses Fin N -> Fin 2 amplitudes with sum of squared norms equal to one, quantifies all finite subsystems and imposes 1 < K without a prime restriction.",
+      "reviewer": "site-review-TsesXcNglYiPUqAf25GxFQ1Hbk2my_OgQYG5YZ0wVhk",
+      "scope": "The paper measures nonempty subsystems. The frozen Lean target also permits empty s' and s, explicitly records C(empty)=0 and nonnegativity, and therefore preserves the nonempty question while adding a valid boundary extension. N=0 is the corresponding vacuous finite-state boundary.",
+      "source_statement": "The paper's p. 4 Properties of GCE, Conjecture 6 item (1), asks for C^(K)_psi(s') <= C^(K)_psi(s) whenever s' is contained in s. The frozen statement preserves the same direction and records the nonempty-subsystem wording from Definition 1."
+    },
+    "dependencies": "The solution imports Target and the fixed TrureTuring module, then assigns its result theorem of type not claim to wishpool_disproof. The fixed source records the exact declaration line, revision and file digest; service-side elaboration and topic CI remain pending.",
+    "domains": "The domain is finite qubit labels Fin N, complex amplitudes indexed by computational basis configurations, finite subsets of those labels, and real K with 1 < K. The paper's n-qubit and the target's N-qubit presentations have the same mathematical domain.",
+    "nonvacuity": "The fixed result supplies a normalized four-qubit witness at K=5/2 with s'={0,1} and s={0,1,2}, where adjoining qubit 2 strictly lowers GCE. This is a concrete instance of the target's quantified domain and refutes the universal claim.",
+    "preparer": "site-publication-d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
+    "reviewer": "site-review-TsesXcNglYiPUqAf25GxFQ1Hbk2my_OgQYG5YZ0wVhk",
+    "source_sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d",
+    "target_digest": "a0ec2fd4201e41af72ee34f8cad3bbdd986211018db352f4d0a1ee9e49b85f72"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu Liu",
+      "Johannes Knörzer",
+      "Zherui Jerry Wang",
+      "Jordi Tura"
+    ],
+    "locator": "p. 4, Properties of GCE, Conjecture 6, item (1). Definition 1 and Eq. (1) are on p. 1. Appendix B.2(b), p. 22, Eq. (B19) gives the one-qubit extension form.",
+    "path": "README.md",
+    "prior_credit": "Liu, Knörzer, Wang and Tura pose the inequality for all real K > 1 in the 2024 preprint. They credit Beckey, Gigena, Coles and Cerezo (2021, their Ref. [21]) for the case K = 2. TrureTuring refutes the general conjecture with a normalized four-qubit state at K = 5/2 in the cited fixed Lean declaration.",
+    "revision": "d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
+    "sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d"
+  },
+  "source_digest": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d",
+  "sources": {
+    "README.md": {
+      "sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixOrder ComplexOrder\n\n/-- The qubit labels traced out of the reduced state on A. -/\nabbrev LiuGce.Outside {N : ℕ} (A : Finset (Fin N)) : Type :=\n  {i : Fin N // i ∉ A}\n\n/-- Combine a configuration on A and a configuration on its complement. -/\ndef LiuGce.join {N : ℕ} (A : Finset (Fin N))\n    (x : A → Fin 2) (z : LiuGce.Outside A → Fin 2) : Fin N → Fin 2 :=\n  (Equiv.piEquivPiSubtypeProd (· ∈ A) (fun _ => Fin 2)).symm (x, z)\n\n/-- The partial trace of the pure-state density matrix over the complement of A. -/\nnoncomputable def LiuGce.reducedState {N : ℕ} (A : Finset (Fin N))\n    (ψ : (Fin N → Fin 2) → ℂ) : Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  fun x y => ∑ z : LiuGce.Outside A → Fin 2,\n    ψ (LiuGce.join A x z) * star (ψ (LiuGce.join A y z))\n\n/-- The trace of the real matrix power, with the empty subsystem contributing one. -/\nnoncomputable def LiuGce.powerTrace {N : ℕ} (K : ℝ)\n    (ψ : (Fin N → Fin 2) → ℂ) (α : Finset (Fin N)) : ℝ :=\n  if α = ∅ then 1 else (Matrix.trace (LiuGce.reducedState α ψ ^ K)).re\n\n/-- Generalized concentratable entanglement as in Definition 1, Eq. (1). -/\nnoncomputable def LiuGce.gce {N : ℕ} (K : ℝ)\n    (ψ : (Fin N → Fin 2) → ℂ) (s : Finset (Fin N)) : ℝ :=\n  1 / (K - 1) * (1 - 1 / 2 ^ s.card * ∑ α ∈ s.powerset, LiuGce.powerTrace K ψ α)\n\n/-- Subsystem monotonicity, Conjecture 6.1 of arXiv:2406.18517v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ : (Fin N → Fin 2) → ℂ), ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ s' s : Finset (Fin N), s' ⊆ s → ∀ K : ℝ, 1 < K →\n      LiuGce.gce K ψ s' ≤ LiuGce.gce K ψ s\n",
+    "state": "preparing",
+    "target_digest": "a0ec2fd4201e41af72ee34f8cad3bbdd986211018db352f4d0a1ee9e49b85f72"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该不等式询问扩大被测子系统时，广义可集中纠缠是否总会增加或保持不变。命题 7 将它等价地表为若干 Tsallis 熵强次可加表达式之和的不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality s'=s is included by subset quantification. Empty alpha is included in every powerset sum with trace one. Empty measured subsystems are handled by the stated zero extension, and the normalization premise covers the N=0 singleton basis.",
+        "correspondence": {
+          "conclusion": "The target concludes the same nondecreasing-subsystem inequality with the same less-than-or-equal direction. The fixed upstream claim has the identical universal conclusion after replacing its unnamespaced gce with the target's entrywise-equivalent LiuGce definitions.",
+          "correspondence": "LiuGce.reducedState sums amplitudes over complement configurations, matching the fixed partial-trace construction. LiuGce.powerTrace uses the empty-trace convention and the real part of the spectral matrix-power trace, and LiuGce.gce uses the same powerset average and normalization as the fixed declaration.",
+          "definitions": "The paper's p. 1 Definition 1 and Eq. (1) average Tr(rho_alpha^K) over every alpha in the powerset, set the empty alpha trace to one and divide by K-1. The frozen assumptions and Lean powerTrace and gce reproduce those choices.",
+          "hypotheses": "The source ranges over normalized pure n-qubit states and every real K > 1. The Lean target uses Fin N -> Fin 2 amplitudes with sum of squared norms equal to one, quantifies all finite subsystems and imposes 1 < K without a prime restriction.",
+          "reviewer": "site-review-TsesXcNglYiPUqAf25GxFQ1Hbk2my_OgQYG5YZ0wVhk",
+          "scope": "The paper measures nonempty subsystems. The frozen Lean target also permits empty s' and s, explicitly records C(empty)=0 and nonnegativity, and therefore preserves the nonempty question while adding a valid boundary extension. N=0 is the corresponding vacuous finite-state boundary.",
+          "source_statement": "The paper's p. 4 Properties of GCE, Conjecture 6 item (1), asks for C^(K)_psi(s') <= C^(K)_psi(s) whenever s' is contained in s. The frozen statement preserves the same direction and records the nonempty-subsystem wording from Definition 1."
+        },
+        "dependencies": "The solution imports Target and the fixed TrureTuring module, then assigns its result theorem of type not claim to wishpool_disproof. The fixed source records the exact declaration line, revision and file digest; service-side elaboration and topic CI remain pending.",
+        "domains": "The domain is finite qubit labels Fin N, complex amplitudes indexed by computational basis configurations, finite subsets of those labels, and real K with 1 < K. The paper's n-qubit and the target's N-qubit presentations have the same mathematical domain.",
+        "evidence": {
+          "audit_sha256": "66a11616fdd255f9bf0f5334b2a7069dc10f71baa0c7d8ba6d29ce4084c89bc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a5bb3cf9f969e121571aa7db15362ee8fca92edb418877ca98ff11bc0e9c840"
+        },
+        "nonvacuity": "The fixed result supplies a normalized four-qubit witness at K=5/2 with s'={0,1} and s={0,1,2}, where adjoining qubit 2 strictly lowers GCE. This is a concrete instance of the target's quantified domain and refutes the universal claim.",
+        "preparer": "site-publication-d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
+        "reviewer": "site-review-TsesXcNglYiPUqAf25GxFQ1Hbk2my_OgQYG5YZ0wVhk",
+        "source_sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d",
+        "target_digest": "a0ec2fd4201e41af72ee34f8cad3bbdd986211018db352f4d0a1ee9e49b85f72"
+      },
       "source": {
         "authors": [
           "Xiaoyu Liu",
@@ -37,7 +61,7 @@
         "revision": "d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
         "sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0ec2fd4201e41af72ee34f8cad3bbdd986211018db352f4d0a1ee9e49b85f72"
     }
   }

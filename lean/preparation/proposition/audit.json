@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper's measured subsystems are nonempty. The target additionally quantifies empty Finsets, but the frozen extension sets C(empty)=0 and records nonnegativity, so the added cases do not alter the original nonempty proposition.",
+      "clause": "source-conjecture",
+      "conclusion": "The source and target both assert C^(K)_psi(s') <= C^(K)_psi(s), so enlarging s cannot lower the quantity under the conjectured direction. The fixed declaration uses the same direction.",
+      "definitions": "The frozen statement uses generalized concentratable entanglement C^(K)_psi on measured subsystems. The target's LiuGce.gce is the registered name for the same quantity and its powerTrace summands.",
+      "dependencies": "The entrywise complement sum in LiuGce.reducedState is the same partial trace used by the fixed declaration. The powerTrace empty case, spectral real trace and powerset average align with the fixed powerTrace and gce definitions.",
+      "hypotheses": "Normalization is expressed as the sum over all computational-basis amplitudes of squared norms equaling one. K is a real number with 1<K, and no unsupported prime or integer restriction is introduced.",
+      "nonvacuity": "The fixed theorem's four-qubit normalized witness at K=5/2 has s'={0,1} and s={0,1,2} and proves a strict decrease, showing that the universal target is a substantive refutation rather than a vacuous mismatch.",
+      "quantifiers": "The paper context states the properties for every real K>1 and every pure input state, while the clause quantifies s' subset s. The Lean target makes all quantifiers explicit as N, normalized psi, s' and s, then K with 1<K, preserving universal order and subset direction.",
+      "scope_and_credit": "The original conjecture is credited to Liu, Knörzer, Wang and Tura at the cited 2024 preprint. The later disproof credit is kept separate and points to the fixed TrureTuring result declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper's Definition 1 excludes an empty measured subsystem. The frozen target documents the zero extension and keeps all nonempty cases unchanged, while its subset relation also includes equality.",
+      "clause": "paper-conjecture-location",
+      "conclusion": "The paper's displayed relation is less-than-or-equal from the smaller subsystem to the larger one, exactly the relation concluded by wishpool_target_prop and by the fixed upstream claim.",
+      "definitions": "The paper's notation C|psi>(s) is represented by LiuGce.gce K psi s in Target.lean. The target comment identifies this as Definition 1 and Eq. (1).",
+      "dependencies": "The source location, frozen README, Target.lean and fixed declaration are all recorded. No other paper clause is silently substituted for item (1), and the independent Conjecture 6 item (2) is tracked separately.",
+      "hypotheses": "The paper defines the quantity for an n-qubit pure state and relies on the normalized-state setting. The Lean premise sum w, norm psi w squared = 1 is the matching computational-basis normalization.",
+      "nonvacuity": "The fixed result proves not claim with an explicit state and strict numerical gap certified in Lean, so the paper clause is connected to an actual counterexample in the same domain.",
+      "quantifiers": "The paper's OCR excerpt is the first item under Conjecture 6 and uses s' subset s. The surrounding Properties of GCE paragraph specifies the real K>1 setting, which the Lean universal quantifier records directly.",
+      "scope_and_credit": "The paper authors receive original-conjecture credit at p.4. TrureTuring is cited as prior-solution evidence only, with its own revision and declaration line retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Alpha empty is selected by the if branch in powerTrace. The extension to s empty is documented in the frozen README and gives zero, with the recorded nonnegativity argument covering comparisons from the empty subsystem.",
+      "clause": "gce-definition-and-extension",
+      "conclusion": "The target computes the same real GCE value and compares two such values with the source's order. The empty extension is explicitly stated as zero and is not used to change the source formula on nonempty sets.",
+      "definitions": "The factor 1/(K-1), the term 1 - 2^{-|s|} times the powerset trace average, spectral rho_alpha^K and Tr(rho_empty^K)=1 all appear in the frozen assumptions and corresponding Lean definitions.",
+      "dependencies": "LiuGce.reducedState sums psi(join A x z) times the conjugate amplitude over complement configurations. This matches the fixed partial trace and supports the cited theorem correspondence after unfolding.",
+      "hypotheses": "The source assumes a normalized pure state, real K>1 and reduced density matrices obtained by tracing S minus alpha. The target's join and complement-indexed sum implement this reduction for finite qubit labels.",
+      "nonvacuity": "For the fixed normalized witness, the powerset average contains the same empty contribution and the strict K=5/2 decrease is evaluated by the upstream theorem, so the definition participates in a nontrivial counterexample.",
+      "quantifiers": "The formula applies for every nonempty measured s and sums over every alpha subset s, including alpha empty. The target powerset sum has exactly that finite-subset quantification.",
+      "scope_and_credit": "Definition 1 and Eq. (1) are credited to the cited Liu et al. paper. The Lean encoding and later disproof are separately identified in the target and fixed declaration records.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because the theorem is a negation of the universal target, its concrete nonempty witness suffices even though the target also includes empty-set extension cases. No boundary case is removed from the target statement.",
+      "clause": "proof-obligation",
+      "conclusion": "The solution concludes not wishpool_target_prop by assigning D5.S3.Quantum.Entanglement.ConcentratableEntanglementSubsystemRefutation.result, which is the fixed theorem's exact result declaration.",
+      "definitions": "Solution.lean imports Target and the fixed module, so the theorem refers to the registered wishpool_target_prop and the pinned upstream result rather than a newly defined proposition.",
+      "dependencies": "The Solution.lean first line pins the complete TrureTuring SHA b253d330cf4d798996da941c53ba792e34f46e40 as required. The remaining elaboration and CI checks are delegated to the service.",
+      "hypotheses": "The imported fixed result has the same normalization, finite qubit domain, subset relation and real K>1 hypotheses as Target.lean, according to its claim lines 79-81.",
+      "nonvacuity": "The fixed result body contains the explicit witness construction and reduced-state calculations, and the source notes identify K=5/2 and the two subsystem coordinates used for the strict failure.",
+      "quantifiers": "The frozen README instructs a disproof to declare wishpool_disproof : not wishpool_target_prop. Solution.lean declares exactly that theorem type and does not weaken or reorder the target quantifiers.",
+      "scope_and_credit": "The README's proof workflow separates the source proposition from the contributor proof. This review keeps Liu et al. as source authors and the fixed TrureTuring declaration as prior disproof evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed claim includes empty Finsets through its universal quantification and the empty powerTrace branch. The target's documented zero extension and nonnegativity explain why this broader Lean boundary still contains the paper's nonempty question.",
+      "clause": "fixed-upstream-claim",
+      "conclusion": "The fixed theorem is result : not claim. Solution.lean uses it as wishpool_disproof, preserving the disproof direction and the exact declaration ownership.",
+      "definitions": "The fixed powerTrace and gce lines use the empty trace branch, spectral matrix power, real trace and powerset average. Target.lean reproduces these definitions under LiuGce names.",
+      "dependencies": "The upstream revision and file SHA are pinned in fixed-declarations.json and source-notes.md. The target's reducedState correspondence is documented by the complement configuration sum and the fixed partial-trace dependency.",
+      "hypotheses": "The fixed claim has the same complex amplitude type and squared-norm normalization as the target. The fixed result therefore addresses the registered proposition's hypotheses rather than a restricted special case.",
+      "nonvacuity": "The fixed source comment and theorem body identify the four-qubit coefficient witness and K=5/2, while source notes give s'={0,1} and s={0,1,2}; these instantiate the universal claim's domain.",
+      "quantifiers": "The fixed claim quantifies N, psi with normalization, all Finsets s' and s with s' subset s, and every real K satisfying 1<K. This is textually the same obligation as wishpool_target_prop.",
+      "scope_and_credit": "The declaration is a prior-solution/refutation citation for the imported proof. It does not replace the paper's original-conjecture attribution or the frozen target's source location.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a5bb3cf9f969e121571aa7db15362ee8fca92edb418877ca98ff11bc0e9c840",
+  "repository": "lean4human/L4H-20261210-001219-99EC-LiuGCESubsystemMonotonicity",
+  "reviewer_operation": "site-review-TsesXcNglYiPUqAf25GxFQ1Hbk2my_OgQYG5YZ0wVhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer read the frozen README and Target.lean, the archived paper text at the cited pages, the fixed declaration and Solution.lean, and the rendered bilingual response. The audit covers the original inequality, definitions, state and K domains, empty-set extension, proof obligation, fixed declaration ownership and all listed independent questions. No source clause from the recorded Conjecture 6 item (1) was omitted.",
+  "source_digest": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d",
+  "target_id": "proposition"
+}

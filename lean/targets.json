@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001219-99EC-LiuGCESubsystemMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether, for every $n$-qubit pure state $|\\psi\\rangle$, every real $K>1$, and every pair of nonempty subsystems $s'\\subseteq s\\subseteq S$, one has\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+          "title": "Subsystem monotonicity of generalized concentratable entanglement (Liu et al., Conjecture 6.1)",
+          "value": "The inequality asks whether enlarging a measured subsystem always increases or preserves generalized concentratable entanglement. Proposition 7 identifies it with a sum of Tsallis strong-subadditivity expressions."
+        },
+        "zh": {
+          "statement": "判断下列不等式是否对任意 $n$ 量子比特纯态 $|\\psi\\rangle$、任意实数 $K>1$ 以及任意一对非空子系统 $s'\\subseteq s\\subseteq S$ 成立。\n\n$$\\mathcal{C}^{(K)}_\\psi(s')\\le \\mathcal{C}^{(K)}_\\psi(s).$$",
+          "title": "广义可集中纠缠的子系统单调性（Liu 等，猜想 6.1）",
+          "value": "该不等式询问扩大被测子系统时，广义可集中纠缠是否总会增加或保持不变。命题 7 将它等价地表为若干 Tsallis 熵强次可加表达式之和的不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu Liu",
+          "Johannes Knörzer",
+          "Zherui Jerry Wang",
+          "Jordi Tura"
+        ],
+        "locator": "p. 4, Properties of GCE, Conjecture 6, item (1). Definition 1 and Eq. (1) are on p. 1. Appendix B.2(b), p. 22, Eq. (B19) gives the one-qubit extension form.",
+        "path": "README.md",
+        "prior_credit": "Liu, Knörzer, Wang and Tura pose the inequality for all real K > 1 in the 2024 preprint. They credit Beckey, Gigena, Coles and Cerezo (2021, their Ref. [21]) for the case K = 2. TrureTuring refutes the general conjecture with a normalized four-qubit state at K = 5/2 in the cited fixed Lean declaration.",
+        "revision": "d0ecd09f8d74d3698b53e61b2a4e06c3efb18c46",
+        "sha256": "810844fdc25afe6d0c0fb5e0860e584820982c579687636a84470f10e55e7c8d"
+      },
+      "state": "preparing",
+      "target_digest": "a0ec2fd4201e41af72ee34f8cad3bbdd986211018db352f4d0a1ee9e49b85f72"
+    }
+  }
 }
